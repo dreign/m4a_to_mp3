@@ -1,0 +1,26 @@
+[package]
+name = "m4a2mp3"
+version = "0.2.0"
+edition = "2021"
+description = "用 Rust 编写的 M4A 转 MP3 工具，提供命令行与图形界面（基于 ffmpeg / libmp3lame）"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+eframe = "0.38.1"
+rfd = "0.18"
+
+[[bin]]
+name = "m4a2mp3"
+path = "src/main.rs"
+
+[[bin]]
+name = "m4a2mp3-gui"
+path = "src/bin/gui.rs"
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = true
+codegen-units = 1
